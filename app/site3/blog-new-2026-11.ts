@@ -3,6 +3,202 @@ import type { BlogPost } from './blog-data'
 // Publicação escalonada: 1 artigo/dia às 09h de Brasília, de 26/11 a 01/12/2026.
 export const newArticles: BlogPost[] = [
 {
+  "slug": "backup-restauracao-empresas",
+  "title": "Backup empresarial: como testar a recuperação antes de precisar dela",
+  "category": "SOFTWARE",
+  "theme": "azure",
+  "symbol": "BKP",
+  "summary": "Um plano prático para definir prioridades, proteger cópias e validar a recuperação de sistemas.",
+  "readMinutes": 3,
+  "publishedAt": "2026-11-28T19:45:00-03:00",
+  "body": [
+    {
+      "heading": "Defina o que precisa voltar primeiro",
+      "paragraphs": [
+        "Liste banco de dados, documentos, configurações e integrações essenciais. Para cada recurso, estime quanto tempo a operação pode ficar parada e quanto dado pode perder sem comprometer clientes. Esses limites são conhecidos como RTO e RPO e orientam a frequência das cópias.",
+        "Um comércio pode tolerar algumas horas sem relatórios históricos, mas não sem registros de pedidos. Essa distinção evita investir igualmente em recursos com impactos diferentes."
+      ]
+    },
+    {
+      "heading": "Separe as cópias do ambiente principal",
+      "paragraphs": [
+        "Mantenha versões em armazenamento separado, com acesso restrito e retenção compatível com a necessidade do negócio. Uma cópia acessível pelas mesmas credenciais do sistema principal pode ser comprometida junto com ele.",
+        "Proteja os backups com criptografia e registre responsáveis pela recuperação. Considere também dependências externas: restaurar um banco não resolve a ausência de configurações necessárias para iniciar a aplicação."
+      ]
+    },
+    {
+      "heading": "Simule uma restauração",
+      "paragraphs": [
+        "Use um ambiente isolado para restaurar uma cópia recente. Confira quantidade de registros, integridade dos arquivos e funcionamento de jornadas como login e emissão de pedidos. Meça o tempo real até a operação voltar.",
+        "Registre divergências e revise o procedimento. Um backup só deve ser considerado recuperável depois de um teste bem-sucedido."
+      ]
+    },
+    {
+      "heading": "Crie uma rotina sustentável",
+      "paragraphs": [
+        "Agende verificações de execução e testes periódicos. Defina quem recebe alertas e quem decide iniciar a recuperação. A Bawerk recomenda incluir esse procedimento no planejamento de manutenção, em vez de depender de improviso durante incidentes."
+      ]
+    }
+  ]
+},
+{
+  "slug": "qualidade-dados-crm",
+  "title": "Qualidade de dados no CRM: como evitar cadastros duplicados e relatórios incorretos",
+  "category": "CRM",
+  "theme": "blue",
+  "symbol": "CRM",
+  "summary": "Organize regras de cadastro, deduplicação e indicadores para melhorar a confiabilidade comercial.",
+  "readMinutes": 3,
+  "publishedAt": "2026-11-28T19:45:00-03:00",
+  "body": [
+    {
+      "heading": "Identifique a origem dos erros",
+      "paragraphs": [
+        "Cadastros duplicados surgem quando formulários, importações e atendimento registram o mesmo contato sem critérios comuns. Antes de limpar a base, identifique quais canais criam registros e quais campos são realmente necessários.",
+        "Defina um identificador interno estável. Telefones e e-mails podem mudar ou ser compartilhados, portanto não devem ser tratados isoladamente como prova de identidade."
+      ]
+    },
+    {
+      "heading": "Padronize sem perder informações",
+      "paragraphs": [
+        "Normalize espaços, formatos de telefone e nomes de campos. Preserve o valor original quando necessário para auditoria. Registros semelhantes devem ser sinalizados para revisão, não fundidos automaticamente quando houver dúvida.",
+        "Ao unir registros confirmados, preserve histórico de atendimento, consentimentos e responsáveis. Documente a decisão para permitir correção posterior."
+      ]
+    },
+    {
+      "heading": "Melhore a entrada de dados",
+      "paragraphs": [
+        "Valide campos no servidor, use listas de opções para etapas comerciais e permita corrigir erros sem perder o formulário. Exija apenas informações indispensáveis à etapa atual.",
+        "Integrações devem usar identificadores de origem e operações idempotentes para evitar que uma tentativa repetida gere outro cadastro."
+      ]
+    },
+    {
+      "heading": "Acompanhe indicadores de qualidade",
+      "paragraphs": [
+        "Meça proporção de contatos incompletos, duplicidades confirmadas e oportunidades sem responsável. Revise uma amostra mensal e priorize a causa mais frequente. Dados confiáveis tornam previsões de vendas mais úteis."
+      ]
+    }
+  ]
+},
+{
+  "slug": "testes-regressao-sistemas-web",
+  "title": "Testes de regressão: como atualizar um sistema sem quebrar funcionalidades",
+  "category": "SOFTWARE",
+  "theme": "violet",
+  "symbol": "QA",
+  "summary": "Aprenda a construir uma rotina de testes focada nas jornadas críticas do seu sistema.",
+  "readMinutes": 3,
+  "publishedAt": "2026-11-28T19:45:00-03:00",
+  "body": [
+    {
+      "heading": "Comece pelas jornadas de negócio",
+      "paragraphs": [
+        "Uma atualização visual pode afetar um formulário, e uma mudança no banco pode impedir o login. Liste as ações essenciais para clientes e equipe, com resultados esperados verificáveis.",
+        "Priorize testes de autenticação, permissões, cadastro e operações financeiras em ambientes de teste. Não use dados pessoais reais quando dados sintéticos forem suficientes."
+      ]
+    },
+    {
+      "heading": "Combine níveis de teste",
+      "paragraphs": [
+        "Testes unitários verificam regras isoladas, como cálculo de descontos. Testes de integração verificam comunicação entre serviços. Testes de ponta a ponta reproduzem jornadas completas no navegador.",
+        "Não tente cobrir tudo com testes de navegador: eles costumam exigir mais manutenção. Use cada nível onde ele fornece melhor evidência."
+      ]
+    },
+    {
+      "heading": "Controle o ambiente de homologação",
+      "paragraphs": [
+        "Mantenha configurações próximas da produção, mas com banco e credenciais separados. Prepare dados previsíveis e simule falhas de serviços externos.",
+        "Execute testes automaticamente antes de liberar alterações. Quando houver falha, registre o cenário e investigue a causa em vez de simplesmente desabilitar a verificação."
+      ]
+    },
+    {
+      "heading": "Planeje a liberação",
+      "paragraphs": [
+        "Associe cada versão a um commit, monitore erros após publicar e mantenha um procedimento de reversão. Mudanças de banco exigem atenção especial à compatibilidade entre versões."
+      ]
+    }
+  ]
+},
+{
+  "slug": "ia-avaliacao-respostas-atendimento",
+  "title": "Como avaliar a qualidade das respostas de uma IA no atendimento",
+  "category": "IA",
+  "theme": "azure",
+  "symbol": "AI",
+  "summary": "Crie critérios objetivos para testar respostas, encaminhamentos e confiabilidade de assistentes empresariais.",
+  "readMinutes": 3,
+  "publishedAt": "2026-11-28T19:45:00-03:00",
+  "body": [
+    {
+      "heading": "Defina respostas aceitáveis",
+      "paragraphs": [
+        "Escolha perguntas reais e anonimizadas sobre serviços, preços, horários e políticas. Para cada uma, documente fatos obrigatórios e situações em que o assistente deve pedir esclarecimento.",
+        "Uma resposta educada não é necessariamente correta. Avalie precisão, clareza, aderência às fontes e respeito aos limites de atuação."
+      ]
+    },
+    {
+      "heading": "Monte uma base de avaliação",
+      "paragraphs": [
+        "Inclua perguntas simples, ambíguas, fora do escopo e com informações desatualizadas. Separe exemplos usados para ajustar o sistema daqueles reservados para avaliação.",
+        "Peça a responsáveis pelo atendimento que revisem amostras. Use uma escala simples e registre justificativas para reduzir divergências entre avaliadores."
+      ]
+    },
+    {
+      "heading": "Teste encaminhamentos e privacidade",
+      "paragraphs": [
+        "Verifique se o assistente encaminha situações que exigem decisão humana, especialmente reclamações complexas e alterações contratuais. Confirme que informações de outros clientes não aparecem nas respostas.",
+        "Evite registrar dados desnecessários em ferramentas de avaliação. Defina retenção e acesso aos registros."
+      ]
+    },
+    {
+      "heading": "Compare versões antes de liberar",
+      "paragraphs": [
+        "Execute a mesma base de perguntas em cada atualização e compare resultados, custo e tempo de resposta. Investigue regressões nas perguntas críticas antes de ampliar o uso."
+      ]
+    }
+  ]
+},
+{
+  "slug": "medicao-conversoes-site-privacidade",
+  "title": "Como medir conversões de um site respeitando a privacidade",
+  "category": "MARKETING",
+  "theme": "blue",
+  "symbol": "DATA",
+  "summary": "Estruture eventos de conversão úteis sem coletar informações pessoais desnecessárias.",
+  "readMinutes": 3,
+  "publishedAt": "2026-11-28T19:45:00-03:00",
+  "body": [
+    {
+      "heading": "Escolha eventos ligados ao negócio",
+      "paragraphs": [
+        "Visualizações ajudam a entender alcance, mas não representam necessariamente oportunidades. Defina eventos como envio confirmado de formulário, solicitação de orçamento e clique em contato.",
+        "Diferencie intenção de resultado: um clique no WhatsApp não comprova que houve conversa ou venda. Nomeie eventos de forma que essa diferença fique clara."
+      ]
+    },
+    {
+      "heading": "Minimize a coleta",
+      "paragraphs": [
+        "Evite enviar nomes, e-mails, telefones ou conteúdo de mensagens em parâmetros de analytics. Use categorias de serviço e identificadores técnicos quando suficientes.",
+        "Revise a base legal e as preferências de consentimento aplicáveis a cada ferramenta. Configure retenção e acesso de acordo com a finalidade informada."
+      ]
+    },
+    {
+      "heading": "Valide a instrumentação",
+      "paragraphs": [
+        "Teste eventos em desktop e celular, incluindo falhas de formulário e envios repetidos. Um evento de sucesso deve ocorrer após confirmação da operação, não apenas ao clicar no botão.",
+        "Documente nome, condição de disparo e parâmetros permitidos de cada evento. Isso reduz inconsistências quando novas páginas são criadas."
+      ]
+    },
+    {
+      "heading": "Transforme métricas em decisões",
+      "paragraphs": [
+        "Compare conversões por canal e página com volume suficiente de dados. Investigue gargalos antes de alterar campanhas e confronte indicadores digitais com resultados comerciais agregados."
+      ]
+    }
+  ]
+},
+
+{
  slug:'seguranca-apis-autenticacao-rate-limit',title:'Segurança de APIs: autenticação, permissões e limites de acesso',category:'SOFTWARE',theme:'azure',symbol:'API',readMinutes:7,publishedAt:'2026-11-26T09:00:00-03:00',
  summary:'Um guia para proteger integrações empresariais com autenticação adequada, autorização por recurso, limites de requisições e registros úteis.',
  body:[
