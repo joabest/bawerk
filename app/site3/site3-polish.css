@@ -422,10 +422,13 @@
 }
 @media(max-width:900px){
  .b3-root .b3-friction .b3-cloud{
-  position:relative!important;display:block!important;min-height:275px;
+  position:relative!important;display:grid!important;min-height:275px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(3,1fr);
+  align-items:center;gap:12px 24px;
  }
  .b3-root .b3-friction .b3-cloud .b3-chip-float.b3-phrase-independent{
-  position:absolute!important;max-width:25%;font-size:11px;text-align:left;
+  position:static!important;max-width:100%;font-size:11px;text-align:left;
  }
 }
 @media(prefers-reduced-motion:reduce){

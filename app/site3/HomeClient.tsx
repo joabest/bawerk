@@ -24,6 +24,8 @@ const frictions:[string,number,number][]=[
  ['meu site não aparece no Google',44,6],
  ['retrabalho em toda entrega',38,94]
 ]
+const phrasePositions = [[2,6],[73,22],[2,42],[73,65],[3,82],[72,82]]
+const phraseFadeGap = 850 // The outgoing fade in site3-polish.css takes 800 ms.
 const services=[
  {n:'01',name:'Sites e experiências digitais',text:'Design, performance e experiências web que destacam sua marca.'},
  {n:'02',name:'Softwares personalizados',text:'Sistemas empresariais, painéis, APIs e plataformas sob medida para sua operação.'},
@@ -42,7 +44,7 @@ export default function HomeClient(){
  const [location,setLocation]=useState<Location|null>(null)
  const [reducedMotion,setReducedMotion]=useState(false)
  const [friction,setFriction]=useState('')
- const [floatingPhrases,setFloatingPhrases]=useState<{slot:number;index:number;x:number;y:number;visible:boolean}[]>([])
+ const [floatingPhrases,setFloatingPhrases]=useState<{index:number;visible:boolean}[]>([])
  const router=useRouter()
  const pathname=usePathname()
  const cloudRef=useRef<HTMLElement|null>(null)
@@ -68,49 +70,32 @@ export default function HomeClient(){
    return ()=>{controller.abort();window.clearTimeout(timeout);if(w.cancelIdleCallback&&w.requestIdleCallback)w.cancelIdleCallback(idle);else window.clearTimeout(idle)}
  },[])
  useEffect(()=>{
-   // Six independent timers: each phrase vanishes, moves, changes copy and returns on its own.
-   // Keep the central editorial text clear; randomize among perimeter anchors.
-   const anchors:[number,number][]=[
-     [2,6],[29,5],[69,6],[4,23],[73,22],
-     [2,42],[75,43],[4,64],[73,65],
-     [3,82],[37,83],[72,82],[4,94],[75,94],
-   ]
    const random=(n:number)=>Math.floor(Math.random()*n)
-   const shuffled=frictions.map((_,i)=>i).sort(()=>Math.random()-.5)
-   const positions=[0,4,5,8,9,11]
-   let active=true
-   const timers:number[]=[]
-   const init=positions.map((place,slot)=>({
-     slot,index:shuffled[slot],x:anchors[place][0],y:anchors[place][1],visible:true
+   const available=frictions.map((_,index)=>index)
+   const initial=phrasePositions.map(()=>({
+     index:available.splice(random(available.length),1)[0],
+     visible:true,
    }))
-   setFloatingPhrases(init)
-   if(reducedMotion)return()=>{active=false}
+   setFloatingPhrases(initial)
+   if(reducedMotion)return
+
+   const timers:number[]=[]
    function schedule(slot:number,delay:number){
-     const timer=window.setTimeout(()=>{
-       if(!active)return
-       setFloatingPhrases(current=>current.map(item=>item.slot===slot?{...item,visible:false}:item))
-       const another=window.setTimeout(()=>{
-         if(!active)return
+     timers[slot]=window.setTimeout(()=>{
+       setFloatingPhrases(current=>current.map((item,index)=>index===slot?{...item,visible:false}:item))
+       timers[slot]=window.setTimeout(()=>{
+         const next=random(frictions.length-phrasePositions.length)
          setFloatingPhrases(current=>{
-           const occupied=new Set(current.filter(item=>item.slot!==slot&&item.visible).map(item=>item.x+'-'+item.y))
-           const old=current.find(item=>item.slot===slot)
-           const candidates=anchors.filter(([x,y])=>!(old&&Math.abs(old.x-x)<15&&Math.abs(old.y-y)<13)&&!occupied.has(x+'-'+y))
-           const chosen=candidates[random(candidates.length)]||anchors[random(anchors.length)]
-           const used=new Set(current.filter(item=>item.slot!==slot).map(item=>item.index))
-           const options=frictions.map((_,i)=>i).filter(i=>!used.has(i)&&i!==old?.index)
-           return current.map(item=>item.slot===slot?{
-             ...item,index:options[random(options.length)]??random(frictions.length),
-             x:chosen[0]+Math.random()*3,y:chosen[1]+Math.random()*2,visible:true
-           }:item)
+           const used=new Set(current.map(item=>item.index))
+           const options=frictions.map((_,index)=>index).filter(index=>!used.has(index))
+           return current.map((item,index)=>index===slot?{index:options[next],visible:true}:item)
          })
          schedule(slot,2400+random(3600))
-       },850)
-       timers.push(another)
+       },phraseFadeGap)
      },delay)
-     timers.push(timer)
    }
-   positions.forEach((_,slot)=>schedule(slot,1000+slot*690+random(1400)))
-   return()=>{active=false;timers.forEach(timer=>window.clearTimeout(timer))}
+   phrasePositions.forEach((_,slot)=>schedule(slot,1000+slot*690+random(1400)))
+   return()=>timers.forEach(timer=>window.clearTimeout(timer))
  },[reducedMotion])
 
  useEffect(()=>{
@@ -158,7 +143,10 @@ export default function HomeClient(){
     <button type="submit" aria-label="Enviar desafio"><ArrowRight size={18}/></button>
    </form>
    <div className="b3-cloud" aria-label="Desafios comuns. Clique em um para usar no diagnóstico.">
-    {floatingPhrases.map(({slot,index,x,y,visible})=><button type="button" key={slot} tabIndex={visible?0:-1} aria-hidden={!visible} className={"b3-chip-float b3-phrase-independent"+(visible?" b3-phrase-visible":" b3-phrase-hidden")} style={{'--x':x+'%','--y':y+'%'} as React.CSSProperties} onClick={()=>setFriction(frictions[index][0])}>{frictions[index][0]} <span aria-hidden="true">↗</span></button>)}
+    {floatingPhrases.map(({index,visible},slot)=>{
+     const [x,y]=phrasePositions[slot]
+     return <button type="button" key={slot} tabIndex={visible?0:-1} aria-hidden={!visible} className={"b3-chip-float b3-phrase-independent"+(visible?" b3-phrase-visible":" b3-phrase-hidden")} style={{'--x':x+'%','--y':y+'%'} as React.CSSProperties} onClick={()=>setFriction(frictions[index][0])}>{frictions[index][0]} <span aria-hidden="true">↗</span></button>
+    })}
    </div>
   </section>
   <section className="b3-container b3-section">
