@@ -3,6 +3,60 @@ import type { BlogPost } from './blog-data'
 // Publicação escalonada: 1 artigo/dia às 09h de Brasília, de 26/11 a 01/12/2026.
 export const newArticles: BlogPost[] = [
 {
+  "slug": "seo-migracao-site-redirecionamentos",
+  "title": "Migração de site sem perder SEO: como planejar URLs e redirecionamentos",
+  "category": "MARKETING",
+  "theme": "orange",
+  "symbol": "SEO",
+  "summary": "Aprenda a mapear URLs, configurar redirecionamentos e acompanhar a indexação ao reformular seu site empresarial.",
+  "readMinutes": 5,
+  "publishedAt": "2026-12-02T09:25:32-03:00",
+  "body": [
+    {
+      "heading": "Faça um inventário antes de mudar o site",
+      "paragraphs": [
+        "Uma reformulação visual não precisa alterar todos os endereços do site. URLs que recebem visitas, aparecem nas buscas ou são citadas por outros sites representam caminhos que clientes e mecanismos de pesquisa aprenderam a utilizar. Preserve esses caminhos sempre que possível.",
+        "Exporte as páginas conhecidas pelo Google Search Console, consulte o sitemap e percorra os links internos. Monte uma planilha com endereço atual, finalidade, endereço futuro e decisão de manter, redirecionar ou remover. Inclua páginas de serviços, artigos e documentos públicos."
+      ]
+    },
+    {
+      "heading": "Mapeie cada endereço para um destino equivalente",
+      "paragraphs": [
+        "Quando uma URL precisar mudar, escolha um destino que responda à mesma necessidade. Uma página antiga de desenvolvimento de aplicativos deve levar à nova página desse serviço, não simplesmente à home. Redirecionamentos permanentes HTTP 301 ou 308 são apropriados para mudanças definitivas.",
+        "Evite cadeias de redirecionamentos. Configure o caminho direto e teste se a página final responde com HTTP 200. Se um conteúdo foi removido sem substituto relevante, uma resposta 404 ou 410 pode ser mais adequada que encaminhar o visitante a uma página sem relação."
+      ]
+    },
+    {
+      "heading": "Revise os sinais de indexação",
+      "paragraphs": [
+        "Antes de publicar, confira títulos, descrições, conteúdo principal, links internos e endereços canônicos. O canonical deve apontar para a versão preferida da página; ele não substitui um redirecionamento quando a URL antiga deixou de existir.",
+        "Proteja a homologação contra acesso indevido e indexação. Na produção, revise se nenhuma regra de noindex ou bloqueio de rastreamento foi copiada por engano. Gere um sitemap com URLs finais, públicas e indexáveis, sem endereços que redirecionam ou retornam erro."
+      ]
+    },
+    {
+      "heading": "Teste a migração como um visitante real",
+      "paragraphs": [
+        "Use a planilha de URLs para verificar códigos HTTP, destinos e funcionamento das páginas. Teste links vindos de campanhas, favoritos e perfis sociais. Confira formulários, navegação móvel, botões de contato e parâmetros de campanha que precisam ser preservados.",
+        "Por exemplo, se /servicos/criacao-de-sites passar a ser /solucoes/sites, valide o redirecionamento e atualize os links do menu. O visitante deve chegar ao conteúdo correto sem depender de JavaScript para ser encaminhado."
+      ]
+    },
+    {
+      "heading": "Acompanhe o desempenho depois da publicação",
+      "paragraphs": [
+        "Registre uma referência anterior à migração usando impressões, cliques orgânicos, páginas indexadas e conversões relevantes. Depois da publicação, acompanhe esses indicadores por página e por serviço, além de erros de rastreamento e respostas 404 nos registros do servidor.",
+        "Envie o sitemap atualizado pelo Search Console e inspecione páginas prioritárias. Oscilações podem ocorrer durante o novo rastreamento; não existe garantia de manter posições específicas. Investigue quedas persistentes comparando conteúdo, redirecionamentos e indexabilidade."
+      ]
+    },
+    {
+      "heading": "Defina responsáveis e critérios de aceite",
+      "paragraphs": [
+        "Uma migração deve ter responsáveis pelo conteúdo, desenvolvimento e acompanhamento de busca. Antes de liberar o site, exija que páginas prioritárias estejam disponíveis, redirecionamentos tenham sido verificados e jornadas comerciais funcionem. Mantenha uma versão recuperável da aplicação anterior e um plano para corrigir falhas sem desfazer mudanças de dados legítimas.",
+        "A BAWERK SOLUTIONS recomenda tratar SEO técnico como parte do projeto de engenharia, não como ajuste posterior. Para aprofundar os conceitos, consulte a documentação oficial do Google Search Central sobre mudanças de site com alterações de URL: developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes."
+      ]
+    }
+  ]
+},
+{
   "slug": "backup-restauracao-empresas",
   "title": "Backup empresarial: como testar a recuperação antes de precisar dela",
   "category": "SOFTWARE",
