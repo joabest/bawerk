@@ -3,6 +3,60 @@ import type { BlogPost } from './blog-data'
 // Publicação escalonada: 1 artigo/dia às 09h de Brasília, de 26/11 a 01/12/2026.
 export const newArticles: BlogPost[] = [
 {
+  "slug": "aplicativo-offline-sincronizacao-dados",
+  "title": "Aplicativos offline: como sincronizar dados sem perder informações",
+  "category": "APLICATIVOS",
+  "theme": "azure",
+  "symbol": "SYNC",
+  "summary": "Entenda como projetar aplicativos que funcionam sem internet, preservam registros locais e sincronizam dados com segurança quando a conexão retorna.",
+  "publishedAt": "2026-12-03T09:41:19-03:00",
+  "body": [
+    {
+      "heading": "Defina o que precisa funcionar sem conexão",
+      "paragraphs": [
+        "Uma equipe de instalação pode precisar registrar medidas, fotografias e assinaturas em um local sem sinal. Um aplicativo que depende de uma resposta do servidor para cada toque interrompe esse trabalho. O modo offline deve nascer de uma análise das tarefas essenciais, não de uma tentativa de copiar todas as funções do sistema para o celular.",
+        "Separe as operações em leitura, edição local e ações que exigem confirmação remota. Consultar uma ordem de serviço previamente baixada e preencher um relatório são bons candidatos ao funcionamento offline. Confirmar um pagamento ou reservar um recurso compartilhado exige validação do servidor antes de apresentar a operação como concluída."
+      ]
+    },
+    {
+      "heading": "Armazene os registros e a fila de envio juntos",
+      "paragraphs": [
+        "Use armazenamento persistente adequado à plataforma, como SQLite em aplicativos móveis ou IndexedDB em aplicações web. Uma alteração deve gravar tanto o registro local quanto a intenção de sincronizá-lo em uma mesma transação, quando o mecanismo de armazenamento permitir. Assim, fechar o aplicativo logo depois de salvar não deixa uma alteração sem uma tarefa de envio correspondente.",
+        "Cada operação pendente precisa de um identificador estável, referência ao registro, versão de origem e estado de processamento. Não confunda cache de leitura com armazenamento de alterações ainda não enviadas: limpar o cache não deve apagar o trabalho realizado pelo usuário."
+      ]
+    },
+    {
+      "heading": "Planeje reenvios sem criar registros duplicados",
+      "paragraphs": [
+        "Uma conexão pode cair depois que o servidor salvou uma ordem de serviço, mas antes de o aplicativo receber a resposta. Se o cliente reenviar a solicitação como uma operação completamente nova, poderá criar uma duplicata. A solução é reutilizar uma chave de idempotência e fazer o servidor reconhecer operações já processadas, respeitando o usuário e o contexto da solicitação.",
+        "A fila deve distinguir falhas temporárias, que permitem nova tentativa com espera progressiva, de erros permanentes de validação, que exigem correção. Registre a confirmação do servidor antes de retirar a operação da fila. Para anexos grandes, considere envio retomável e confirmação separada do arquivo e de seus metadados."
+      ]
+    },
+    {
+      "heading": "Resolva conflitos de acordo com a regra de negócio",
+      "paragraphs": [
+        "Imagine que um técnico altere o endereço de uma visita enquanto outro usuário modifica o mesmo cadastro no painel administrativo. Quando o celular voltar à internet, o servidor deve comparar a versão enviada com a versão atual. Usar apenas o horário do aparelho para decidir qual alteração vence é frágil, porque relógios podem divergir.",
+        "Campos independentes podem admitir uma mesclagem controlada. Alterações incompatíveis em valores financeiros, estados de atendimento ou informações críticas devem ser encaminhadas para revisão. Preserve os dados locais até a resolução e apresente as diferenças de maneira compreensível. A política de conflito precisa ser definida por tipo de registro, e não aplicada indiscriminadamente a toda a base."
+      ]
+    },
+    {
+      "heading": "Proteja dados locais e deixe o estado visível",
+      "paragraphs": [
+        "Baixe apenas as informações necessárias ao trabalho autorizado. Use os recursos seguros da plataforma para armazenar credenciais e avalie a criptografia de registros sensíveis. Uma sessão offline não deve conceder permissões ilimitadas: estabeleça validade para o acesso local e revalide as permissões no servidor durante a sincronização.",
+        "Na interface, diferencie salvo no dispositivo, aguardando envio, sincronizado e erro de sincronização. O usuário precisa saber se pode fechar o aplicativo sem perder o registro e se a informação já está disponível para os demais colaboradores. Ao sair da conta, trate alterações pendentes explicitamente antes de limpar dados locais."
+      ]
+    },
+    {
+      "heading": "Teste interrupções reais antes de liberar o aplicativo",
+      "paragraphs": [
+        "Simule o modo avião durante uma edição, encerre o aplicativo com itens pendentes, interrompa uma transferência de arquivo e restabeleça uma conexão instável. Teste também alterações simultâneas, expiração de sessão, mudança de permissões e atualização do aplicativo com registros ainda na fila. Verifique tanto o estado local quanto o resultado no servidor.",
+        "Comece com um fluxo de negócio bem delimitado, como preencher e enviar uma ordem de serviço. Acompanhe o volume de operações pendentes, o tempo até a confirmação, os conflitos e as falhas que exigem intervenção, sem registrar conteúdo sensível desnecessariamente. Expanda o modo offline somente quando a recuperação de falhas e a integridade dos registros estiverem demonstradas."
+      ]
+    }
+  ],
+  "readMinutes": 4
+},
+{
   "slug": "seo-migracao-site-redirecionamentos",
   "title": "Migração de site sem perder SEO: como planejar URLs e redirecionamentos",
   "category": "MARKETING",
