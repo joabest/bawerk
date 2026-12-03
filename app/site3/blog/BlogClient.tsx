@@ -41,7 +41,7 @@ export default function BlogClient(){
  const [search,setSearch]=useState('')
  const [view,setView]=useState<'grade'|'lista'>('grade')
  const [limit,setLimit]=useState(9)
- const filtered=useMemo(()=>posts.filter(p=>(category==='TODOS'||p.category===category)&&(p.title+' '+p.summary+' '+p.category).toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR'))),[category,search])
+ const filtered=useMemo(()=>posts.filter(p=>(category==='TODOS'||p.category===category)&&(p.title+' '+p.summary+' '+p.category).toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR'))),[posts,category,search])
  const visible=filtered.slice(0,limit)
  return <div className="b3-container">
   <header className="b3-page-head"><span className="b3-overline">[ BLOG / BAWERK SOLUTIONS ]</span>
