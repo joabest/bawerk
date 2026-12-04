@@ -3,6 +3,60 @@ import type { BlogPost } from './blog-data'
 // Publicação escalonada: 1 artigo/dia às 09h de Brasília, de 26/11 a 01/12/2026.
 export const newArticles: BlogPost[] = [
 {
+  "slug": "ux-estados-erro-vazio-carregamento",
+  "title": "UX de sistemas: como projetar estados de erro, vazio e carregamento",
+  "category": "DESIGN",
+  "theme": "cyan",
+  "symbol": "UX",
+  "summary": "Aprenda a projetar interfaces que orientam o usuário durante carregamentos, falhas e telas vazias, sem esconder informações nem comprometer o trabalho.",
+  "publishedAt": "2026-12-04T09:41:21-03:00",
+  "body": [
+    {
+      "heading": "Mapeie os estados antes de desenhar a tela ideal",
+      "paragraphs": [
+        "Um painel de vendas costuma ser apresentado com gráficos preenchidos e uma lista de oportunidades. Na operação real, porém, uma empresa recém-cadastrada pode não ter registros, uma consulta pode demorar e uma integração pode ficar indisponível. Se o projeto contempla apenas o cenário ideal, cada situação inesperada vira uma decisão improvisada durante o desenvolvimento.",
+        "Para cada tela, descreva o que acontece antes da resposta do servidor, quando existem dados, quando não existem resultados e quando a consulta falha. Inclua também resultados parciais e permissões insuficientes. Essa matriz ajuda designers e desenvolvedores a definir componentes, mensagens e ações de recuperação antes de implementar a interface."
+      ]
+    },
+    {
+      "heading": "Diferencie ausência de dados de ausência de resultados",
+      "paragraphs": [
+        "Uma lista de clientes vazia porque ninguém foi cadastrado exige uma orientação diferente de uma pesquisa que não encontrou correspondências. No primeiro caso, explique a finalidade da tela e ofereça a criação do primeiro cliente, se o usuário tiver permissão. No segundo, preserve a pesquisa e os filtros aplicados, permitindo que sejam ajustados ou removidos.",
+        "Não apresente uma falha de conexão como uma lista vazia. Em um CRM, isso poderia levar um vendedor a acreditar que perdeu seus contatos. O sistema deve distinguir uma consulta concluída sem registros de uma consulta que não conseguiu obter informações. Também não revele a existência de registros protegidos a pessoas sem autorização."
+      ]
+    },
+    {
+      "heading": "Mostre o progresso sem inventar precisão",
+      "paragraphs": [
+        "Indicadores de carregamento devem comunicar que uma operação está em andamento. Para uma tabela, esqueletos visuais podem preservar a estrutura da tela enquanto os registros chegam. Em uma atualização de filtros, manter os resultados anteriores com uma indicação de atualização pode evitar mudanças bruscas, desde que fique claro que os dados ainda não correspondem necessariamente ao novo filtro.",
+        "Uma barra percentual só faz sentido quando existe uma medida confiável de progresso. Para tarefas de duração desconhecida, prefira uma indicação indeterminada. Em operações longas, como importação de arquivos, mostre etapas verificáveis, permita sair da tela quando o processamento continuar no servidor e ofereça uma maneira de consultar o resultado posteriormente."
+      ]
+    },
+    {
+      "heading": "Transforme mensagens de erro em caminhos de recuperação",
+      "paragraphs": [
+        "Uma mensagem como erro inesperado informa pouco. Uma boa mensagem identifica a ação que não pôde ser concluída, explica o impacto conhecido e oferece um próximo passo seguro. Se um orçamento não foi salvo, preserve os campos preenchidos e permita tentar novamente. Se a confirmação do servidor não chegou, não afirme que a operação falhou definitivamente: pode ser necessário consultar seu estado antes de reenviar.",
+        "Erros de validação devem aparecer próximos aos campos correspondentes, com instruções concretas. Já detalhes técnicos, consultas SQL e informações de infraestrutura pertencem aos registros internos, não à interface pública. Um identificador de atendimento pode ajudar o suporte a localizar a ocorrência sem expor dados sensíveis."
+      ]
+    },
+    {
+      "heading": "Cuide da acessibilidade e das ações concorrentes",
+      "paragraphs": [
+        "Não dependa apenas de vermelho ou verde para comunicar falhas e confirmações. Use texto, ícones acompanhados de rótulos e contraste adequado. Em aplicações web, regiões de status acessíveis podem anunciar mudanças importantes a leitores de tela sem deslocar o foco a cada atualização. Reserve alertas mais intrusivos para situações que realmente exigem atenção imediata.",
+        "Durante o envio de um formulário, impeça submissões repetidas quando elas puderem gerar duplicidade, mas mantenha uma indicação clara do processamento. Essa proteção visual não substitui a idempotência no servidor. Se uma operação puder ser cancelada, explique se o cancelamento interrompe o processamento remoto ou apenas fecha a interface."
+      ]
+    },
+    {
+      "heading": "Valide os cenários com tarefas reais",
+      "paragraphs": [
+        "Antes de liberar uma nova tela, teste com uma conta sem registros, uma conta com acesso restrito, conexão lenta, falha do servidor e dados parcialmente disponíveis. Simule uma resposta perdida após uma gravação e verifique se o usuário consegue descobrir o resultado sem criar uma segunda operação. Teste também navegação por teclado e leitura das mensagens de status.",
+        "Registre critérios de aceitação específicos: a pesquisa sem resultados mantém os filtros; a falha de salvamento preserva o formulário; a indisponibilidade não aparece como saldo zero; a atualização não remove o foco indevidamente. Acompanhe ocorrências de erro, tentativas repetidas e chamados relacionados à tarefa, evitando coletar conteúdo pessoal desnecessário. Uma interface confiável não é aquela que nunca encontra falhas, mas aquela que comunica corretamente o estado do sistema e ajuda a recuperar o trabalho."
+      ]
+    }
+  ],
+  "readMinutes": 4
+},
+{
   "slug": "aplicativo-offline-sincronizacao-dados",
   "title": "Aplicativos offline: como sincronizar dados sem perder informações",
   "category": "APLICATIVOS",
