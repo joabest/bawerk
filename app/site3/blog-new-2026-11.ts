@@ -3,6 +3,60 @@ import type { BlogPost } from './blog-data'
 // Publicação escalonada: 1 artigo/dia às 09h de Brasília, de 26/11 a 01/12/2026.
 export const newArticles: BlogPost[] = [
 {
+  "slug": "webhooks-integracoes-confiaveis",
+  "title": "Webhooks confiáveis: como integrar sistemas sem perder eventos",
+  "category": "SOFTWARE",
+  "theme": "azure",
+  "symbol": "API",
+  "summary": "Entenda como receber webhooks de pagamentos, CRM e outros sistemas com validação, filas, idempotência e recuperação de falhas.",
+  "publishedAt": "2026-12-05T09:07:31-03:00",
+  "body": [
+    {
+      "heading": "Entenda o contrato entre os sistemas",
+      "paragraphs": [
+        "Um webhook é uma notificação enviada por um sistema a outro quando ocorre um evento. Em vez de consultar continuamente uma plataforma de pagamentos para descobrir se uma cobrança foi confirmada, sua aplicação pode receber uma mensagem quando o status muda. O mesmo padrão serve para pedidos, alterações de cadastro e integrações comerciais.",
+        "Antes de desenvolver o receptor, documente os tipos de evento, o identificador único, a versão do formato, os estados possíveis e as regras de reenvio do fornecedor. Um evento recebido não significa necessariamente que a operação comercial foi concluída: a interpretação depende do contrato da integração."
+      ]
+    },
+    {
+      "heading": "Valide a origem antes de processar a mensagem",
+      "paragraphs": [
+        "Um endereço público de webhook pode receber solicitações de qualquer origem. Quando o fornecedor oferece assinatura criptográfica, valide-a conforme sua documentação, usando o corpo original da requisição quando exigido. Verifique também o timestamp e a janela de validade quando esses elementos fizerem parte do protocolo.",
+        "Separe as credenciais de homologação das de produção, limite o tamanho do corpo e valide o formato dos campos. Não registre tokens, assinaturas ou dados pessoais desnecessários. Um evento autenticado ainda precisa passar pelas regras de negócio: uma confirmação de pagamento deve corresponder à cobrança esperada, incluindo valor e moeda quando aplicável."
+      ]
+    },
+    {
+      "heading": "Persista primeiro e processe em segundo plano",
+      "paragraphs": [
+        "Se o processamento depende de várias consultas ou serviços externos, manter toda a operação dentro da requisição pode causar timeout. Uma alternativa é registrar o evento em armazenamento durável ou em uma fila confiável e responder ao fornecedor somente depois de confirmar essa gravação, respeitando o protocolo de confirmação adotado por ele.",
+        "Um consumidor da fila pode executar as tarefas de negócio, registrar o resultado e tentar novamente quando houver falhas temporárias. Se a gravação inicial falhar, não devolva uma confirmação de sucesso que faça o remetente acreditar que o evento foi recebido. Defina também como tratar mensagens inválidas e falhas permanentes."
+      ]
+    },
+    {
+      "heading": "Evite duplicações e alterações fora de ordem",
+      "paragraphs": [
+        "Fornecedores podem reenviar uma notificação quando não recebem confirmação. Por isso, use uma chave de idempotência que combine a origem e o identificador do evento, protegida por uma restrição única no banco. A verificação e a gravação precisam ser atômicas para evitar que dois processos concorrentes executem a mesma ação.",
+        "Considere uma cobrança que já foi marcada como paga e recebe novamente uma notificação antiga de pendência. Não reverta o estado automaticamente. Use a versão do recurso, a sequência de eventos ou uma consulta ao fornecedor quando disponível. Para efeitos externos, como envio de e-mail, utilize também mecanismos de deduplicação ou uma caixa de saída transacional, conforme a arquitetura."
+      ]
+    },
+    {
+      "heading": "Planeje reenvios e conciliação",
+      "paragraphs": [
+        "Falhas temporárias podem ser tratadas com tentativas espaçadas progressivamente e variação aleatória dos intervalos, evitando que todos os consumidores repitam uma chamada ao mesmo tempo. Limite as tentativas e encaminhe eventos que continuam falhando para uma fila de revisão, com motivo e histórico de processamento.",
+        "Webhooks não substituem a conciliação. Uma rotina periódica pode comparar cobranças, pedidos ou outros registros com a fonte oficial e identificar divergências. A correção deve respeitar as mesmas regras de autorização e idempotência do fluxo normal. A equipe precisa saber quem pode reprocessar eventos e como auditar essa decisão."
+      ]
+    },
+    {
+      "heading": "Teste a integração antes de colocá-la em produção",
+      "paragraphs": [
+        "Monte cenários com eventos válidos, assinatura incorreta, corpo inválido, mensagens repetidas, eventos fora de ordem e indisponibilidade do banco. Simule também uma interrupção após a gravação do evento e antes da conclusão do processamento. Verifique se a recuperação não cria pedidos, cobranças ou notificações duplicadas.",
+        "Acompanhe o volume de eventos recebidos, a idade das mensagens pendentes, as falhas de validação e os erros de processamento. Estabeleça alertas conforme a importância do fluxo para a empresa. Uma integração confiável não é aquela que nunca encontra falhas, mas aquela que permite identificar, recuperar e explicar o que aconteceu sem comprometer os dados."
+      ]
+    }
+  ],
+  "readMinutes": 4
+},
+{
   "slug": "ux-estados-erro-vazio-carregamento",
   "title": "UX de sistemas: como projetar estados de erro, vazio e carregamento",
   "category": "DESIGN",
