@@ -2,6 +2,7 @@ import { engineeringArticles } from './blog-engineering'
 import { intelligenceArticles } from './blog-intelligence'
 import { growthArticles } from './blog-growth'
 import { newArticles } from './blog-new-2026-11'
+import { decemberArticles } from './blog-december-2026'
 
 export type BlogCategory = 'IA' | 'SOFTWARE' | 'APLICATIVOS' | 'CRM' | 'DESIGN' | 'MARKETING' | 'INSIGHTS'
 export type BlogSection = { heading: string; paragraphs: string[] }
@@ -19,7 +20,7 @@ export type BlogPost = {
 
 // Curated editorial collection: practical, original guides to Bawerk's capabilities.
 // Individual posts live in category-specific modules for simpler reviews and maintenance.
-export const posts: BlogPost[] = [...newArticles, ...engineeringArticles, ...intelligenceArticles, ...growthArticles]
+export const posts: BlogPost[] = [...decemberArticles, ...newArticles, ...engineeringArticles, ...intelligenceArticles, ...growthArticles]
 export const categories = ['TODOS','IA','SOFTWARE','APLICATIVOS','CRM','DESIGN','MARKETING','INSIGHTS'] as const
 export const isBlogPostPublished = (post: BlogPost, now = Date.now()) => !post.publishedAt || Date.parse(post.publishedAt) <= now
 export const getPublishedPosts = (now = Date.now()) => posts.filter(post => isBlogPostPublished(post, now))
