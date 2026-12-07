@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   title: 'Bawerk Solutions | você pode ir além do que imagina',
   description: 'Sites, softwares sob medida, CRM, automação, marketing e design. Você pode ir além do que imagina.',
   metadataBase: new URL('https://bawerk.solutions'),
-  alternates: { canonical: 'https://bawerk.solutions/' },
   openGraph: {
     title: 'Bawerk Solutions | você pode ir além do que imagina',
     description: 'Desenvolvimento web, software, CRM, automação, marketing e design sob medida.',
