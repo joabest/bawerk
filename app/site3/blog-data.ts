@@ -1,3 +1,4 @@
+import { december12Articles } from './blog-december-12-2026'
 import { december11Articles } from './blog-december-11-2026'
 import { december10Articles } from './blog-december-10-2026'
 import { december09Articles } from './blog-december-09-2026'
@@ -25,7 +26,7 @@ export type BlogPost = {
 
 // Curated editorial collection: practical, original guides to Bawerk's capabilities.
 // Individual posts live in category-specific modules for simpler reviews and maintenance.
-export const posts: BlogPost[] = [...december11Articles, ...december10Articles, ...december09Articles, ...december08Articles, ...december07Articles, ...decemberArticles, ...newArticles, ...engineeringArticles, ...intelligenceArticles, ...growthArticles].sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0))
+export const posts: BlogPost[] = [...december12Articles, ...december11Articles, ...december10Articles, ...december09Articles, ...december08Articles, ...december07Articles, ...decemberArticles, ...newArticles, ...engineeringArticles, ...intelligenceArticles, ...growthArticles].sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0))
 export const categories = ['TODOS','IA','SOFTWARE','APLICATIVOS','CRM','DESIGN','MARKETING','INSIGHTS'] as const
 export const isBlogPostPublished = (post: BlogPost, now = Date.now()) => !post.publishedAt || Date.parse(post.publishedAt) <= now
 export const getPublishedPosts = (now = Date.now()) => posts.filter(post => isBlogPostPublished(post, now))
