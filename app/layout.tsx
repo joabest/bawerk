@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { TopLoadingBar } from '@/components/top-loading-bar'
 import './analytics-consent.css'
 import './site3/site3-v2.css'
 import './site3/site3-polish.css'
@@ -37,6 +38,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className="dark" suppressHydrationWarning>
       <body className={`bg-background font-sans text-foreground antialiased ${mono.variable} ${sans.variable}`}>
+        <TopLoadingBar />
         <I18nProvider><ScrollEffects /><PublicAnalytics /><PublicSiteProvider>{children}</PublicSiteProvider></I18nProvider>
       </body>
     </html>
