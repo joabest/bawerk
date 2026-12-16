@@ -21,15 +21,30 @@ export type BlogPost = {
  theme: string
  symbol: string
  readMinutes: number
- publishedAt?: string
+ publishedAt: string
  body: BlogSection[]
 }
 
 // Curated editorial collection: practical, original guides to Bawerk's capabilities.
 // Individual posts live in category-specific modules for simpler reviews and maintenance.
-export const posts: BlogPost[] = [...december15Articles, ...december12Articles, ...december11Articles, ...december10Articles, ...december09Articles, ...december08Articles, ...december07Articles, ...decemberArticles, ...newArticles, ...engineeringArticles, ...intelligenceArticles, ...growthArticles].sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0))
+// The November 12 archive dates are sourced from its registration commit (7008c3a).
+// Keep the newest version of each canonical slug; older source content remains in Git.
+export const sortBlogPosts = (items: readonly BlogPost[]): BlogPost[] => {
+ const sorted = items.filter(item => Number.isFinite(Date.parse(item.publishedAt)))
+  .slice().sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.slug.localeCompare(b.slug))
+ const seen = new Set<string>()
+ return sorted.filter(item => {
+  if (seen.has(item.slug)) return false
+  seen.add(item.slug)
+  return true
+ })
+}
+export const posts: BlogPost[] = sortBlogPosts([...december15Articles, ...december12Articles, ...december11Articles, ...december10Articles, ...december09Articles, ...december08Articles, ...december07Articles, ...decemberArticles, ...newArticles, ...engineeringArticles, ...intelligenceArticles, ...growthArticles])
+export const formatBlogDate = (publishedAt: string) => new Intl.DateTimeFormat('pt-BR', {
+ day:'2-digit', month:'2-digit', year:'numeric', timeZone:'America/Sao_Paulo'
+}).format(new Date(publishedAt))
 export const categories = ['TODOS','IA','SOFTWARE','APLICATIVOS','CRM','DESIGN','MARKETING','INSIGHTS'] as const
-export const isBlogPostPublished = (post: BlogPost, now = Date.now()) => !post.publishedAt || Date.parse(post.publishedAt) <= now
+export const isBlogPostPublished = (post: BlogPost, now = Date.now()) => Number.isFinite(Date.parse(post.publishedAt)) && Date.parse(post.publishedAt) <= now
 export const getPublishedPosts = (now = Date.now()) => posts.filter(post => isBlogPostPublished(post, now))
 export const getPost = (slug: string) => getPublishedPosts().find(post => post.slug === slug)
 export const getRelated = (post: BlogPost, count = 3) => [

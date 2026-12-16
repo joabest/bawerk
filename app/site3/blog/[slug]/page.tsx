@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from '../../PublicLink'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Clock3 } from 'lucide-react'
 import { notFound } from 'next/navigation'
-import { getRelated, posts, getPublishedPosts, getWordCount, getReadingTime } from '../../blog-data'
+import { getRelated, posts, getPublishedPosts, getWordCount, getReadingTime, formatBlogDate } from '../../blog-data'
 import {getBlogPost} from '@/lib/blog-edits'
 import { BlogThumbnail } from '../BlogClient'
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   title:post.title,
   description:post.summary,
   alternates:{canonical:url},
-  openGraph:{type:'article',locale:'pt_BR',siteName:'Bawerk Solutions',title:post.title,description:post.summary,url},
+  openGraph:{type:'article',locale:'pt_BR',siteName:'Bawerk Solutions',title:post.title,description:post.summary,url,publishedTime:post.publishedAt},
   twitter:{card:'summary',title:post.title,description:post.summary},
  }
 }
@@ -139,7 +139,7 @@ export default async function ArticlePage({ params }: Props) {
   headline:post.title,
   description:post.summary,
   inLanguage:'pt-BR',
-  datePublished:post.publishedAt || '2026-11-12',
+  datePublished:post.publishedAt,
   author:{'@type':'Organization',name:'Bawerk Solutions',url:'https://bawerk.solutions/'},
   publisher:{'@type':'Organization',name:'Bawerk Solutions',url:'https://bawerk.solutions/'},
   mainEntityOfPage:'https://bawerk.solutions/blog/' + slug,
@@ -157,7 +157,7 @@ export default async function ArticlePage({ params }: Props) {
     <div className="b3-article-kicker"><span>ARTIGO / BAWERK SOLUTIONS</span><span>CONTEÚDO TÉCNICO E DE NEGÓCIOS</span></div>
     <h1>{post.title}</h1>
     <p>{post.summary}</p>
-    <div className="b3-article-byline"><span className="b3-article-author-icon">B.</span><span><strong>Equipe Bawerk Solutions</strong><small>Engenharia digital · Brasil</small></span><span className="b3-article-readtime"><Clock3 size={15}/>{getReadingTime(post)} min</span>{post.publishedAt&&<time dateTime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric",timeZone:"America/Sao_Paulo"})}</time>}</div>
+    <div className="b3-article-byline"><span className="b3-article-author-icon">B.</span><span><strong>Equipe Bawerk Solutions</strong><small>Engenharia digital · Brasil</small></span><span className="b3-article-readtime"><Clock3 size={15}/>{getReadingTime(post)} min</span><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time></div>
    </header>
    <BlogThumbnail post={post}/>
    <div className="b3-article-workspace">
@@ -182,7 +182,7 @@ export default async function ArticlePage({ params }: Props) {
   <section className="b3-related">
    <div className="b3-section-top"><span className="b3-overline">[ CONHECIMENTO APLICADO ]</span><Link href="/site3/blog" className="b3-forward">Todos os artigos <ArrowUpRight size={15}/></Link></div>
    <h2>Continue explorando<span className="b3-dot-blue">.</span></h2>
-   <div className="b3-blog-grid">{related.map(item=><Link key={item.slug} href={'/site3/blog/'+item.slug} className="b3-blog-card"><BlogThumbnail post={item}/><div className="b3-blog-card-body"><span className="b3-card-index">{item.category}</span><h3>{item.title}</h3><p>{item.summary}</p><div className="b3-blog-card-foot"><span>BAWERK · {getReadingTime(item)} MIN</span><ArrowUpRight size={17}/></div></div></Link>)}</div>
+   <div className="b3-blog-grid">{related.map(item=><Link key={item.slug} href={'/site3/blog/'+item.slug} className="b3-blog-card"><BlogThumbnail post={item}/><div className="b3-blog-card-body"><span className="b3-card-index">{item.category}</span><h3>{item.title}</h3><p>{item.summary}</p><div className="b3-blog-card-foot"><span>BAWERK · <time dateTime={item.publishedAt}>{formatBlogDate(item.publishedAt)}</time> · {getReadingTime(item)} MIN</span><ArrowUpRight size={17}/></div></div></Link>)}</div>
   </section>
  </div>
 }

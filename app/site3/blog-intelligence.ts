@@ -2,7 +2,7 @@ import type { BlogPost } from './blog-data'
 
 export const intelligenceArticles: BlogPost[] = [
 {
- slug:'agentes-ia-atendimento-empresas',title:'Agentes de IA no atendimento: arquitetura, limites e supervisão',category:'IA',theme:'violet',symbol:'AI',readMinutes:9,
+ slug:'agentes-ia-atendimento-empresas',publishedAt:'2026-11-12T03:17:53-03:00',title:'Agentes de IA no atendimento: arquitetura, limites e supervisão',category:'IA',theme:'violet',symbol:'AI',readMinutes:9,
  summary:'Como combinar conhecimento da empresa, modelos de linguagem, CRM e atendimento humano com controle.',
  body:[
  {heading:'A função do agente precisa ser específica',paragraphs:[
@@ -27,7 +27,7 @@ export const intelligenceArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'rag-base-conhecimento-corporativa',title:'RAG na prática: como usar documentos da empresa com inteligência artificial',category:'IA',theme:'azure',symbol:'RAG',readMinutes:9,
+ slug:'rag-base-conhecimento-corporativa',publishedAt:'2026-11-12T03:17:53-03:00',title:'RAG na prática: como usar documentos da empresa com inteligência artificial',category:'IA',theme:'azure',symbol:'RAG',readMinutes:9,
  summary:'Aprenda a organizar conteúdos, recuperar contexto e avaliar respostas de IA baseadas em fontes internas.',
  body:[
  {heading:'Por que conectar a IA a documentos?',paragraphs:[
@@ -52,7 +52,7 @@ export const intelligenceArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'chatbot-ou-agente-ia-diferencas',title:'Chatbot ou agente de IA: qual solução sua empresa realmente precisa?',category:'IA',theme:'midnight',symbol:'BOT',readMinutes:7,
+ slug:'chatbot-ou-agente-ia-diferencas',publishedAt:'2026-11-12T03:17:53-03:00',title:'Chatbot ou agente de IA: qual solução sua empresa realmente precisa?',category:'IA',theme:'midnight',symbol:'BOT',readMinutes:7,
  summary:'Entenda quando um fluxo com regras é suficiente e quando ferramentas de IA podem agregar valor.',
  body:[
  {heading:'Nem toda conversa precisa de um agente autônomo',paragraphs:[
@@ -77,7 +77,7 @@ export const intelligenceArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'automacao-whatsapp-crm-boas-praticas',title:'WhatsApp e CRM: como automatizar o atendimento sem virar spam',category:'CRM',theme:'cyan',symbol:'WA',readMinutes:8,
+ slug:'automacao-whatsapp-crm-boas-praticas',publishedAt:'2026-11-12T03:17:53-03:00',title:'WhatsApp e CRM: como automatizar o atendimento sem virar spam',category:'CRM',theme:'cyan',symbol:'WA',readMinutes:8,
  summary:'Planeje consentimento, entrada de leads, encaminhamento e lembretes respeitando a experiência do cliente.',
  body:[
  {heading:'O objetivo é reduzir atrito, não disparar mensagens',paragraphs:[
@@ -102,7 +102,7 @@ export const intelligenceArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'pipeline-crm-vendas-etapas',title:'Funil de vendas no CRM: etapas, responsáveis e indicadores úteis',category:'CRM',theme:'azure',symbol:'CRM',readMinutes:8,
+ slug:'pipeline-crm-vendas-etapas',publishedAt:'2026-11-12T03:17:53-03:00',title:'Funil de vendas no CRM: etapas, responsáveis e indicadores úteis',category:'CRM',theme:'azure',symbol:'CRM',readMinutes:8,
  summary:'Estruture um pipeline comercial que reflita a jornada real e não uma coleção de colunas bonitas.',
  body:[
  {heading:'Um funil representa decisões',paragraphs:[
@@ -127,7 +127,7 @@ export const intelligenceArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'crm-imobiliarias-servicos-consorcios',title:'CRM para empresas de serviços e consórcios: o que não pode faltar?',category:'CRM',theme:'midnight',symbol:'FUN',readMinutes:8,
+ slug:'crm-imobiliarias-servicos-consorcios',publishedAt:'2026-11-12T03:17:53-03:00',title:'CRM para empresas de serviços e consórcios: o que não pode faltar?',category:'CRM',theme:'midnight',symbol:'FUN',readMinutes:8,
  summary:'Boas práticas para acompanhar propostas, retornos e agendamentos em operações de atendimento consultivo.',
  body:[
  {heading:'Operações consultivas precisam de contexto',paragraphs:[
@@ -152,7 +152,7 @@ export const intelligenceArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'automacao-ordens-servico-agendamentos',title:'Como automatizar agendamentos e ordens de serviço sem perder controle',category:'CRM',theme:'cyan',symbol:'OPS',readMinutes:8,
+ slug:'automacao-ordens-servico-agendamentos',publishedAt:'2026-11-12T03:17:53-03:00',title:'Como automatizar agendamentos e ordens de serviço sem perder controle',category:'CRM',theme:'cyan',symbol:'OPS',readMinutes:8,
  summary:'Organize calendário, equipes, status, anexos e comunicação em empresas que prestam serviços.',
  body:[
  {heading:'O agendamento é parte de uma operação maior',paragraphs:[
@@ -177,7 +177,7 @@ export const intelligenceArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'como-medir-roi-automacao',title:'ROI de automação: como saber se valeu a pena?',category:'INSIGHTS',theme:'silver',symbol:'ROI',readMinutes:7,
+ slug:'como-medir-roi-automacao',publishedAt:'2026-11-12T03:17:53-03:00',title:'ROI de automação: como saber se valeu a pena?',category:'INSIGHTS',theme:'silver',symbol:'ROI',readMinutes:7,
  summary:'Uma forma responsável de comparar esforço economizado, erros, manutenção e impacto operacional.',
  body:[
  {heading:'Defina qual problema a automação deve resolver',paragraphs:[
@@ -202,7 +202,7 @@ export const intelligenceArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'dashboards-kpis-crm',title:'Dashboards empresariais: quais KPIs acompanhar sem se perder nos gráficos?',category:'INSIGHTS',theme:'azure',symbol:'KPI',readMinutes:8,
+ slug:'dashboards-kpis-crm',publishedAt:'2026-11-12T03:17:53-03:00',title:'Dashboards empresariais: quais KPIs acompanhar sem se perder nos gráficos?',category:'INSIGHTS',theme:'azure',symbol:'KPI',readMinutes:8,
  summary:'Selecione indicadores acionáveis, fontes confiáveis e comparações consistentes para gestão.',
  body:[
  {heading:'Comece pelas perguntas de negócio',paragraphs:[
@@ -227,7 +227,7 @@ export const intelligenceArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'processos-antes-inteligencia-artificial',title:'O que organizar antes de implantar inteligência artificial na empresa?',category:'IA',theme:'violet',symbol:'PLAN',readMinutes:8,
+ slug:'processos-antes-inteligencia-artificial',publishedAt:'2026-11-12T03:17:53-03:00',title:'O que organizar antes de implantar inteligência artificial na empresa?',category:'IA',theme:'violet',symbol:'PLAN',readMinutes:8,
  summary:'Dados, processos, permissões e metas precisam estar claros antes de contratar agentes e automações.',
  body:[
  {heading:'IA não corrige um processo que ninguém entende',paragraphs:[

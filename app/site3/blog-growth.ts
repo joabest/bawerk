@@ -2,7 +2,7 @@ import type { BlogPost } from './blog-data'
 
 export const growthArticles: BlogPost[] = [
 {
- slug:'seo-site-empresa-guia',title:'SEO para sites empresariais: como ser encontrado pelas pessoas certas?',category:'MARKETING',theme:'orange',symbol:'SEO',readMinutes:8,
+ slug:'seo-site-empresa-guia',publishedAt:'2026-11-12T03:17:53-03:00',title:'SEO para sites empresariais: como ser encontrado pelas pessoas certas?',category:'MARKETING',theme:'orange',symbol:'SEO',readMinutes:8,
  summary:'Estruture serviços, conteúdo, navegação e indicadores de busca sem recorrer a atalhos artificiais.',
  body:[
  {heading:'SEO começa pelas perguntas do cliente',paragraphs:[
@@ -27,7 +27,7 @@ export const growthArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'seo-local-empresas-servicos',title:'SEO local para empresas de serviços: o que priorizar?',category:'MARKETING',theme:'silver',symbol:'MAP',readMinutes:7,
+ slug:'seo-local-empresas-servicos',publishedAt:'2026-11-12T03:17:53-03:00',title:'SEO local para empresas de serviços: o que priorizar?',category:'MARKETING',theme:'silver',symbol:'MAP',readMinutes:7,
  summary:'Informações consistentes, localização, páginas de serviços e atendimento claro para negócios locais.',
  body:[
  {heading:'Pessoas procuram soluções próximas de uma necessidade',paragraphs:[
@@ -52,7 +52,7 @@ export const growthArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'landing-page-ou-site-institucional',title:'Landing page ou site institucional: qual estrutura converte melhor?',category:'MARKETING',theme:'azure',symbol:'UX',readMinutes:7,
+ slug:'landing-page-ou-site-institucional',publishedAt:'2026-11-12T03:17:53-03:00',title:'Landing page ou site institucional: qual estrutura converte melhor?',category:'MARKETING',theme:'azure',symbol:'UX',readMinutes:7,
  summary:'Entenda quando uma página única ajuda e quando múltiplas páginas atendem melhor a jornada do cliente.',
  body:[
  {heading:'Cada formato serve a uma intenção',paragraphs:[
@@ -77,7 +77,7 @@ export const growthArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'design-sistema-visual-marca',title:'Design system e identidade visual: por que sua marca precisa de consistência?',category:'DESIGN',theme:'violet',symbol:'UI',readMinutes:8,
+ slug:'design-sistema-visual-marca',publishedAt:'2026-11-12T03:17:53-03:00',title:'Design system e identidade visual: por que sua marca precisa de consistência?',category:'DESIGN',theme:'violet',symbol:'UI',readMinutes:8,
  summary:'Componentes, cores, tipografia e padrões de interação para sites, sistemas e aplicativos.',
  body:[
  {heading:'Identidade visual não é só um logotipo',paragraphs:[
@@ -102,7 +102,7 @@ export const growthArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'ux-formularios-conversao',title:'Formulários que convertem: como reduzir abandono sem perder qualidade?',category:'DESIGN',theme:'cyan',symbol:'FORM',readMinutes:7,
+ slug:'ux-formularios-conversao',publishedAt:'2026-11-12T03:17:53-03:00',title:'Formulários que convertem: como reduzir abandono sem perder qualidade?',category:'DESIGN',theme:'cyan',symbol:'FORM',readMinutes:7,
  summary:'Campos, mensagens de erro, privacidade e feedback no envio de contatos e orçamentos.',
  body:[
  {heading:'Peça apenas o que serve ao próximo passo',paragraphs:[
@@ -127,7 +127,7 @@ export const growthArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'microinteracoes-animacoes-web',title:'Animações e microinterações: como usar efeitos sem prejudicar o site?',category:'DESIGN',theme:'midnight',symbol:'FX',readMinutes:7,
+ slug:'microinteracoes-animacoes-web',publishedAt:'2026-11-12T03:17:53-03:00',title:'Animações e microinterações: como usar efeitos sem prejudicar o site?',category:'DESIGN',theme:'midnight',symbol:'FX',readMinutes:7,
  summary:'Motion design, WebGL e transições que ajudam a experiência em vez de bloquear leitura.',
  body:[
  {heading:'Animação precisa ter função',paragraphs:[
@@ -152,7 +152,7 @@ export const growthArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'estrategia-conteudo-blog-empresa',title:'Como montar um blog empresarial que gera confiança e oportunidades?',category:'MARKETING',theme:'orange',symbol:'BLOG',readMinutes:8,
+ slug:'estrategia-conteudo-blog-empresa',publishedAt:'2026-11-12T03:17:53-03:00',title:'Como montar um blog empresarial que gera confiança e oportunidades?',category:'MARKETING',theme:'orange',symbol:'BLOG',readMinutes:8,
  summary:'Planejamento editorial, pesquisa de dúvidas, autoria, atualização e integração com serviços.',
  body:[
  {heading:'Blog não é depósito de textos curtos',paragraphs:[
@@ -177,7 +177,7 @@ export const growthArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'como-planejar-site-institucional',title:'Como planejar um site institucional profissional do zero?',category:'MARKETING',theme:'azure',symbol:'SITE',readMinutes:8,
+ slug:'como-planejar-site-institucional',publishedAt:'2026-11-12T03:17:53-03:00',title:'Como planejar um site institucional profissional do zero?',category:'MARKETING',theme:'azure',symbol:'SITE',readMinutes:8,
  summary:'Briefing, arquitetura de informações, identidade, performance, acessibilidade e integração com atendimento.',
  body:[
  {heading:'O briefing deve explicar o negócio',paragraphs:[
@@ -202,7 +202,7 @@ export const growthArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'marketing-digital-indicadores-vendas',title:'Marketing digital e vendas: quais indicadores realmente conectam os dois?',category:'INSIGHTS',theme:'silver',symbol:'DATA',readMinutes:8,
+ slug:'marketing-digital-indicadores-vendas',publishedAt:'2026-11-12T03:17:53-03:00',title:'Marketing digital e vendas: quais indicadores realmente conectam os dois?',category:'INSIGHTS',theme:'silver',symbol:'DATA',readMinutes:8,
  summary:'Como relacionar campanhas, origem dos leads, atendimento e propostas sem números enganosos.',
  body:[
  {heading:'Curtidas e visitas são apenas o começo',paragraphs:[
@@ -227,7 +227,7 @@ export const growthArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'manutencao-site-sistemas-checklist',title:'Manutenção de sites e sistemas: checklist para evitar surpresas',category:'INSIGHTS',theme:'midnight',symbol:'FIX',readMinutes:8,
+ slug:'manutencao-site-sistemas-checklist',publishedAt:'2026-11-12T03:17:53-03:00',title:'Manutenção de sites e sistemas: checklist para evitar surpresas',category:'INSIGHTS',theme:'midnight',symbol:'FIX',readMinutes:8,
  summary:'Atualizações, dependências, segurança, backup e testes contínuos para operação digital.',
  body:[
  {heading:'Um site publicado continua sendo software',paragraphs:[

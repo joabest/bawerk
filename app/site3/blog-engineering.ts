@@ -2,7 +2,7 @@ import type { BlogPost } from './blog-data'
 
 export const engineeringArticles: BlogPost[] = [
 {
- slug:'quanto-custa-criar-aplicativo',title:'Quanto custa criar um aplicativo Android e iOS?',category:'APLICATIVOS',theme:'azure',symbol:'APP',readMinutes:9,
+ slug:'quanto-custa-criar-aplicativo',publishedAt:'2026-11-12T03:17:53-03:00',title:'Quanto custa criar um aplicativo Android e iOS?',category:'APLICATIVOS',theme:'azure',symbol:'APP',readMinutes:9,
  summary:'Entenda como funcionalidades, integrações, arquitetura, testes e manutenção determinam o orçamento de um aplicativo.',
  body:[
  {heading:'O que de fato compõe o orçamento',paragraphs:[
@@ -27,7 +27,7 @@ export const engineeringArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'flutter-react-native-ou-nativo',title:'Flutter, React Native ou aplicativo nativo: como escolher?',category:'APLICATIVOS',theme:'midnight',symbol:'SDK',readMinutes:8,
+ slug:'flutter-react-native-ou-nativo',publishedAt:'2026-11-12T03:17:53-03:00',title:'Flutter, React Native ou aplicativo nativo: como escolher?',category:'APLICATIVOS',theme:'midnight',symbol:'SDK',readMinutes:8,
  summary:'Compare ecossistemas, desempenho, bibliotecas, equipe e manutenção antes de decidir como criar um app.',
  body:[
  {heading:'A primeira pergunta não é qual framework está na moda',paragraphs:[
@@ -52,7 +52,7 @@ export const engineeringArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'software-sob-medida-ou-saas',title:'Software sob medida ou SaaS: quando desenvolver um sistema próprio?',category:'SOFTWARE',theme:'silver',symbol:'DEV',readMinutes:8,
+ slug:'software-sob-medida-ou-saas',publishedAt:'2026-11-12T03:17:53-03:00',title:'Software sob medida ou SaaS: quando desenvolver um sistema próprio?',category:'SOFTWARE',theme:'silver',symbol:'DEV',readMinutes:8,
  summary:'Aprenda a comparar custos recorrentes, processos específicos, dependência de fornecedor e integração.',
  body:[
  {heading:'Ferramenta pronta costuma ser o ponto de partida',paragraphs:[
@@ -77,7 +77,7 @@ export const engineeringArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'mvp-aplicativo-primeira-versao',title:'MVP de aplicativo: o que colocar na primeira versão?',category:'APLICATIVOS',theme:'azure',symbol:'MVP',readMinutes:7,
+ slug:'mvp-aplicativo-primeira-versao',publishedAt:'2026-11-12T03:17:53-03:00',title:'MVP de aplicativo: o que colocar na primeira versão?',category:'APLICATIVOS',theme:'azure',symbol:'MVP',readMinutes:7,
  summary:'Priorize jornadas essenciais, protótipos e métricas para lançar um app sem construir recursos desnecessários.',
  body:[
  {heading:'MVP não significa aplicativo malfeito',paragraphs:[
@@ -102,7 +102,7 @@ export const engineeringArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'app-com-painel-administrativo',title:'Por que seu aplicativo precisa de um painel administrativo?',category:'APLICATIVOS',theme:'cyan',symbol:'ADM',readMinutes:7,
+ slug:'app-com-painel-administrativo',publishedAt:'2026-11-12T03:17:53-03:00',title:'Por que seu aplicativo precisa de um painel administrativo?',category:'APLICATIVOS',theme:'cyan',symbol:'ADM',readMinutes:7,
  summary:'Entenda o papel do backoffice para operação, permissões, atendimento, relatórios e auditoria.',
  body:[
  {heading:'O aplicativo mostra apenas uma parte da operação',paragraphs:[
@@ -127,7 +127,7 @@ export const engineeringArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'integracao-api-erp-crm',title:'Como integrar ERP, CRM, site e aplicativo por API?',category:'SOFTWARE',theme:'midnight',symbol:'API',readMinutes:8,
+ slug:'integracao-api-erp-crm',publishedAt:'2026-11-12T03:17:53-03:00',title:'Como integrar ERP, CRM, site e aplicativo por API?',category:'SOFTWARE',theme:'midnight',symbol:'API',readMinutes:8,
  summary:'Um roteiro de contratos, autenticação, sincronização, filas e observabilidade para integrações confiáveis.',
  body:[
  {heading:'Comece pelo mapa dos dados',paragraphs:[
@@ -152,7 +152,7 @@ export const engineeringArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'nextjs-ou-wordpress',title:'Next.js ou WordPress: qual faz mais sentido para sua empresa?',category:'SOFTWARE',theme:'silver',symbol:'WEB',readMinutes:8,
+ slug:'nextjs-ou-wordpress',publishedAt:'2026-11-12T03:17:53-03:00',title:'Next.js ou WordPress: qual faz mais sentido para sua empresa?',category:'SOFTWARE',theme:'silver',symbol:'WEB',readMinutes:8,
  summary:'Compare edição de conteúdo, desenvolvimento sob medida, hospedagem, desempenho e manutenção.',
  body:[
  {heading:'Objetivo e operação definem a plataforma',paragraphs:[
@@ -177,7 +177,7 @@ export const engineeringArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'site-lento-como-diagnosticar',title:'Meu site está lento: como identificar e corrigir as causas?',category:'SOFTWARE',theme:'azure',symbol:'98',readMinutes:8,
+ slug:'site-lento-como-diagnosticar',publishedAt:'2026-11-12T03:17:53-03:00',title:'Meu site está lento: como identificar e corrigir as causas?',category:'SOFTWARE',theme:'azure',symbol:'98',readMinutes:8,
  summary:'Um diagnóstico prático de imagens, JavaScript, servidor, cache, fontes e experiência mobile.',
  body:[
  {heading:'Meça antes de tentar otimizar',paragraphs:[
@@ -202,7 +202,7 @@ export const engineeringArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'seguranca-lgpd-sistemas',title:'Segurança e LGPD em sistemas web: cuidados desde o projeto',category:'SOFTWARE',theme:'midnight',symbol:'SEC',readMinutes:9,
+ slug:'seguranca-lgpd-sistemas',publishedAt:'2026-11-12T03:17:53-03:00',title:'Segurança e LGPD em sistemas web: cuidados desde o projeto',category:'SOFTWARE',theme:'midnight',symbol:'SEC',readMinutes:9,
  summary:'Permissões, coleta mínima, logs, backup e resposta a incidentes na construção de plataformas.',
  body:[
  {heading:'Segurança não começa na tela de login',paragraphs:[
@@ -227,7 +227,7 @@ export const engineeringArticles: BlogPost[] = [
  ]}
 ]},
 {
- slug:'hospedagem-vercel-supabase-arquitetura',title:'Como planejar hospedagem, banco de dados e deploy de um sistema?',category:'SOFTWARE',theme:'cyan',symbol:'OPS',readMinutes:8,
+ slug:'hospedagem-vercel-supabase-arquitetura',publishedAt:'2026-11-12T03:17:53-03:00',title:'Como planejar hospedagem, banco de dados e deploy de um sistema?',category:'SOFTWARE',theme:'cyan',symbol:'OPS',readMinutes:8,
  summary:'Entenda ambientes, CI/CD, backups, variáveis de ambiente e monitoramento para aplicações.',
  body:[
  {heading:'A infraestrutura precisa acompanhar o produto',paragraphs:[
